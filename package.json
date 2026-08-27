@@ -1,0 +1,34 @@
+{
+  "name": "ai-legal-watch-mcp",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Local MCP server for the Clearon AI Legal Watch tracker",
+  "author": "Clarion AI LLC",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kwgoodwin/ai-legal-watch-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kwgoodwin/ai-legal-watch-mcp/issues"
+  },
+  "homepage": "https://github.com/kwgoodwin/ai-legal-watch-mcp#readme",
+  "bin": {
+    "ai-legal-watch-mcp": "./server.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "LICENSE",
+    "README.md",
+    "server.mjs",
+    "lib/"
+  ],
+  "scripts": {
+    "start": "node server.mjs",
+    "syntax": "node --check server.mjs && node --check lib/archive-filter.mjs && node --check lib/csv.mjs && node --check lib/file-lock.mjs && node --check lib/results.mjs && node --check lib/runtime-paths.mjs && node --check lib/tracker.mjs && node --check smoke-test.mjs",
+    "test": "node --test test/*.test.mjs",
+    "smoke": "node smoke-test.mjs"
+  }
+}
